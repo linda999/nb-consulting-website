@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NB Consulting Unleashing Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1a1f3c;
+      --purple: #7c3fc4;
+      --violet: #9b59e8;
+      --teal:   #3ec9c9;
+      --peach:  #f9ede3;
+      --cream:  #fdf8f4;
+      --text:   #1a1f3c;
+      --muted:  #6b7280;
+      --white:  #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ──────────────────────────────────────────────
+       NAV
+    ────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(253,248,244,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(26,31,60,0.08);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(26,31,60,0.08); }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--purple); }
+
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--purple);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--purple); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--purple) !important; color: var(--white) !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--navy); transition: 0.3s; display: block; }
+
+    /* ──────────────────────────────────────────────
+       HERO
+    ────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 5% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Geometric background shapes */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 55vw;
+      height: 55vw;
+      max-width: 700px;
+      max-height: 700px;
+      background: conic-gradient(from 200deg, var(--peach) 0%, var(--teal) 30%, var(--violet) 60%, var(--peach) 100%);
+      border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%;
+      opacity: 0.18;
+      animation: morphBlob 12s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: 10%;
+      right: 8%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, var(--purple) 0%, transparent 70%);
+      opacity: 0.06;
+      z-index: 0;
+      border-radius: 50%;
+    }
+
+    @keyframes morphBlob {
+      0%, 100% { border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%; transform: rotate(0deg) scale(1); }
+      33%  { border-radius: 30% 60% 70% 40% / 50% 30% 60% 40%; transform: rotate(6deg) scale(1.03); }
+      66%  { border-radius: 40% 60% 30% 70% / 40% 50% 60% 50%; transform: rotate(-4deg) scale(0.97); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px; height: 2px;
+      background: var(--teal);
+      display: inline-block;
+    }
+
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--purple);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-pills {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+    .pill {
+      padding: 0.35rem 0.9rem;
+      border: 2.5px solid var(--teal);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--teal);
+      font-weight: 600;
+      background: transparent;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      border-radius: 2px;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--purple); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      padding: 0.9rem 2rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--navy);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+    .btn-outline:hover { border-color: var(--purple); color: var(--purple); transform: translateY(-2px); }
+
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; justify-content: center; align-items: center;
+      animation: fadeUp 0.9s ease 0.2s both;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: 4px;
+      padding: 2.5rem;
+      box-shadow: 0 24px 64px rgba(26,31,60,0.12), 0 4px 16px rgba(26,31,60,0.06);
+      max-width: 380px;
+      width: 100%;
+      position: relative;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--purple), var(--teal));
+      border-radius: 4px 4px 0 0;
+    }
+
+    .card-logo-area {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(26,31,60,0.08);
+    }
+    .card-initials {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--purple), var(--violet));
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .card-brand { display: flex; flex-direction: column; }
+    .card-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .card-brand-tag {
+      font-size: 0.72rem;
+      color: var(--teal);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .card-stat-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-stat {
+      padding: 1rem;
+      background: var(--cream);
+      border-radius: 3px;
+      text-align: center;
+    }
+    .card-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .card-stat-label {
+      font-size: 0.72rem;
+      color: #4a5568;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    .card-industries {
+      font-size: 0.8rem;
+      color: #4a5568;
+      text-align: center;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    /* ──────────────────────────────────────────────
+       SECTION SHARED
+    ────────────────────────────────────────────── */
+    section { padding: 6rem 5%; }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .section-eyebrow::before {
+      content: ''; width: 20px; height: 2px; background: var(--teal);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--purple); }
+
+    /* ──────────────────────────────────────────────
+       ABOUT
+    ────────────────────────────────────────────── */
+    #about {
+      background: var(--navy);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--purple) 0%, transparent 65%);
+      opacity: 0.15;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    #about::after {
+      content: '';
+      position: absolute;
+      bottom: -20%; left: 5%;
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, var(--teal) 0%, transparent 65%);
+      opacity: 0.1;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative; z-index: 1;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .about-left .section-eyebrow { color: var(--teal); }
+    .about-left .section-title { color: var(--white); }
+    .about-left .section-title em { color: var(--violet); }
+
+    .about-manifesto {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.92);
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+    .about-manifesto strong { color: var(--teal); font-weight: 600; }
+
+    .about-principles {
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .principle {
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .principle-dot {
+      width: 8px; height: 8px;
+      background: var(--teal);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 0.5rem;
+    }
+    .principle p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.6;
+    }
+
+    .about-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .about-feature {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      padding: 1.75rem;
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    }
+    .about-feature:hover {
+      background: rgba(124,63,196,0.15);
+      border-color: rgba(124,63,196,0.4);
+      transform: translateY(-3px);
+    }
+    .about-feature:nth-child(1) { grid-column: span 2; }
+
+    .feature-icon {
+      width: 40px; height: 40px;
+      border: none;
+      border-bottom: 2px solid var(--teal);
+      border-radius: 0;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+    }
+    .feature-icon svg { width: 20px; height: 20px; stroke: var(--teal); fill: none; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .feature-text {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.6;
+    }
+
+    /* ──────────────────────────────────────────────
+       SERVICES
+    ────────────────────────────────────────────── */
+    #services {
+      background: var(--cream);
+    }
+    .services-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 4rem;
+    }
+    .services-header .section-eyebrow { justify-content: center; }
+    .services-header .section-eyebrow::before { display: none; }
+    .services-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid rgba(26,31,60,0.08);
+      border-radius: 4px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+      cursor: default;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--teal));
+      transform: scaleX(0);
+      transition: transform 0.35s;
+    }
+    .service-card:hover {
+      box-shadow: 0 16px 40px rgba(26,31,60,0.1);
+      transform: translateY(-4px);
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-number { display: none; }
+    .service-icon-row {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .service-icon {
+      width: 44px; height: 44px;
+      border: none;
+      border-bottom: 2px solid var(--purple);
+      border-radius: 0;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      padding-bottom: 0.4rem;
+    }
+    .service-icon svg { width: 22px; height: 22px; stroke: var(--purple); fill: none; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .service-tags {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-top: 1.25rem;
+    }
+    .service-tag {
+      font-size: 0.72rem;
+      background: transparent;
+      color: var(--purple);
+      border: 2px solid var(--purple);
+      padding: 0.25rem 0.6rem;
+      border-radius: 100px;
+      font-weight: 600;
+    }
+
+    /* ──────────────────────────────────────────────
+       HOW I WORK
+    ────────────────────────────────────────────── */
+    #how {
+      background: var(--white);
+      padding: 6rem 5%;
+    }
+    .how-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start;
+    }
+    .how-steps {
+      display: flex; flex-direction: column; gap: 0;
+      counter-reset: steps;
+    }
+    .how-step {
+      display: grid; grid-template-columns: 64px 1fr;
+      gap: 1.5rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(26,31,60,0.07);
+      position: relative;
+      transition: background 0.2s;
+    }
+    .how-step:last-child { border-bottom: none; }
+
+    .step-marker {
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-marker svg { width: 20px; height: 20px; }
+
+    .step-content {}
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .step-text {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ──────────────────────────────────────────────
+       CONTACT
+    ────────────────────────────────────────────── */
+    #contact {
+      background: var(--peach);
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--purple) 0%, transparent 70%);
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+
+    .contact-info {}
+    .contact-info .section-title { margin-bottom: 1.25rem; }
+    .contact-info p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+    .contact-info p.contact-intro {
+      margin-bottom: 2rem;
+    }
+
+    .contact-details { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .contact-icon-box {
+      width: 44px; height: 44px;
+      border: 1.5px solid rgba(26,31,60,0.2);
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon-box svg { width: 20px; height: 20px; stroke: var(--navy); fill: none; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-item-info { display: flex; flex-direction: column; }
+    .contact-item-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .contact-item-value {
+      font-size: 0.95rem;
+      color: var(--navy);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .contact-item-value:hover { color: var(--purple); }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: 4px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 32px rgba(26,31,60,0.08);
+    }
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+    .form-subtitle {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.25rem; }
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.75rem 1rem;
+      border: 1.5px solid rgba(26,31,60,0.12);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--navy);
+      background: var(--cream);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(124,63,196,0.08);
+      background: var(--white);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select { appearance: none; cursor: pointer; }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .form-submit:hover { background: var(--purple); transform: translateY(-2px); }
+    .form-submit:active { transform: translateY(0); }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .form-success .success-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .form-success h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .form-success p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ──────────────────────────────────────────────
+       FOOTER
+    ────────────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.55);
+      padding: 2.5rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+      font-weight: 700;
+    }
+    .footer-brand span { color: var(--violet); }
+    .footer-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--teal);
+      margin-top: 0.15rem;
+    }
+    footer small { font-size: 0.78rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--teal); }
+
+    /* ──────────────────────────────────────────────
+       SCROLL REVEAL
+    ────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ──────────────────────────────────────────────
+       RESPONSIVE
+    ────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .how-inner { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed; top: 64px; left: 0; right: 0;
+        background: var(--cream);
+        padding: 1.5rem 5%;
+        border-bottom: 1px solid rgba(26,31,60,0.08);
+        box-shadow: 0 8px 24px rgba(26,31,60,0.08);
+        gap: 1.5rem;
+        z-index: 99;
+      }
+      .hamburger { display: flex; }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding-top: 6rem;
+        text-align: center;
+      }
+      .hero-visual { margin-top: 3rem; }
+      .hero-sub { margin: 0 auto 2.5rem; }
+      .hero-pills { justify-content: center; }
+      .hero-actions { justify-content: center; }
+      #hero::before { width: 90vw; height: 90vw; right: -30%; top: 0; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-right { grid-template-columns: 1fr 1fr; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .about-right { grid-template-columns: 1fr; }
+      .about-feature:nth-child(1) { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">NB <span>Consulting</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how">How I Work</a></li>
+      <li><a href="#contact" class="nav-cta">Get In Touch</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">L&D · Leadership · Operations</div>
+      <h1 class="hero-headline">
+        Strategy that works<br/>
+        <em>on the ground.</em>
+      </h1>
+      <p class="hero-sub">
+        Helping hospitality and multi-site businesses build leadership capability that lasts through practical learning, clear systems, and execution that sticks.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">Hospitality & Retail</span>
+        <span class="pill">Multi-Site Operations</span>
+        <span class="pill">Skills Development</span>
+        <span class="pill">HR Operations</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">Explore Services</a>
+        <a href="#contact" class="btn-outline">Work With Me</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="card-logo-area">
+          <div class="card-initials">NB</div>
+          <div class="card-brand">
+            <div class="card-brand-name">NB Consulting</div>
+            <div class="card-brand-tag">Unleashing Excellence</div>
+          </div>
+        </div>
+        <div class="card-stat-row">
+          <div class="card-stat">
+            <div class="card-stat-num">6+</div>
+            <div class="card-stat-label">Areas of Expertise</div>
+          </div>
+          <div class="card-stat">
+            <div class="card-stat-num">360°</div>
+            <div class="card-stat-label">L&D Solutions</div>
+          </div>
+          <div class="card-stat">
+            <div class="card-stat-num">100%</div>
+            <div class="card-stat-label">Execution-Focused</div>
+          </div>
+          <div class="card-stat">
+            <div class="card-stat-num">WSP</div>
+            <div class="card-stat-label">& ATR Compliant</div>
+          </div>
+        </div>
+        <p class="card-industries">Leadership · Coffee & Hospitality<br/>Multi-Site · HR · Compliance</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section id="about">
+    <div class="about-grid reveal">
+      <div class="about-left">
+        <div class="section-eyebrow">About NB Consulting</div>
+        <h2 class="section-title">Built to empower.<br/><em>Designed to last.</em></h2>
+        <p class="about-manifesto">
+          I help hospitality and multi-site businesses <strong>strengthen leadership capability</strong> through practical learning and development. My approach equips leaders to make confident decisions, drive team performance, and ensure consistent operational execution.
+        </p>
+        <div class="about-principles">
+          <div class="principle">
+            <div class="principle-dot"></div>
+            <p>Collaborative and structured I work closely with leadership and operations to ensure solutions are realistic and relevant.</p>
+          </div>
+          <div class="principle">
+            <div class="principle-dot"></div>
+            <p>Embedded into day-to-day work not initiatives that look good on paper, but capability that lasts.</p>
+          </div>
+          <div class="principle">
+            <div class="principle-dot"></div>
+            <p>Execution-focused from diagnosis to delivery strategy without implementation is just a document.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="about-feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <div class="feature-title">Practical Over Theoretical</div>
+          <div class="feature-text">Every solution I design is grounded in operational reality built to work in the actual environment where your teams operate, not just in a workshop room.</div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="feature-title">Deep Domain Knowledge</div>
+          <div class="feature-text">Specialised expertise in hospitality, coffee, and multi-site retail I understand the rhythms, pressures, and standards of your world.</div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="feature-title">Fast. Structured. Clear.</div>
+          <div class="feature-text">Collaborative engagement that moves at business pace, with clear milestones and transparent delivery.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SERVICES ═══ -->
+  <section id="services">
+    <div class="services-header reveal">
+      <div class="section-eyebrow">What I Offer</div>
+      <h2 class="section-title">Six ways I can <em>help your business</em></h2>
+      <p>From strategy to systems, I cover the full arc of building capable, confident, and consistent teams.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-number">01</div>
+        <div class="service-icon-row">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div class="service-title">Learning & Development Strategy</div>
+        </div>
+        <p class="service-desc">End-to-end L&D strategy, skills gap analysis, onboarding journeys, and train-the-trainer programmes aligned to business and operational goals.</p>
+        <div class="service-tags">
+          <span class="service-tag">Skills Gap Analysis</span>
+          <span class="service-tag">Onboarding</span>
+          <span class="service-tag">Train-the-Trainer</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <div class="service-number">02</div>
+        <div class="service-icon-row">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          </div>
+          <div class="service-title">Operations, Standards & Implementation</div>
+        </div>
+        <p class="service-desc">Practical SOPs, operational playbooks, and systems that embed standards and turn strategy into consistent, measurable execution.</p>
+        <div class="service-tags">
+          <span class="service-tag">SOPs</span>
+          <span class="service-tag">Playbooks</span>
+          <span class="service-tag">Standards</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <div class="service-number">03</div>
+        <div class="service-icon-row">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <div class="service-title">Structuring Teams & Departments</div>
+        </div>
+        <p class="service-desc">Department design, role clarity, governance, and change support to build sustainable operating models that scale with your business.</p>
+        <div class="service-tags">
+          <span class="service-tag">Department Design</span>
+          <span class="service-tag">Role Clarity</span>
+          <span class="service-tag">Change</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.3s">
+        <div class="service-number">04</div>
+        <div class="service-icon-row">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="service-title">Hospitality, Coffee & Multi-Site Operations</div>
+        </div>
+        <p class="service-desc">Deep hospitality and coffee expertise, supporting new store openings, multi-site readiness, and performance improvement.</p>
+        <div class="service-tags">
+          <span class="service-tag">New Store Opening</span>
+          <span class="service-tag">Multi-Site</span>
+          <span class="service-tag">Performance</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.4s">
+        <div class="service-number">05</div>
+        <div class="service-icon-row">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="service-title">Skills Development & Compliance</div>
+        </div>
+        <p class="service-desc">WSPs, ATRs, skills development facilitation, policy development, and compliance-aligned implementation for SETA and SAQA requirements.</p>
+        <div class="service-tags">
+          <span class="service-tag">WSP & ATR</span>
+          <span class="service-tag">SETA</span>
+          <span class="service-tag">Policy</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.5s">
+        <div class="service-number">06</div>
+        <div class="service-icon-row">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="service-title">HR Administration & People Operations</div>
+        </div>
+        <p class="service-desc">End-to-end HR administration including hiring, onboarding, employee relations, IR support, performance management, and day-to-day HR operations.</p>
+        <div class="service-tags">
+          <span class="service-tag">HR Ops</span>
+          <span class="service-tag">ER & IR</span>
+          <span class="service-tag">Performance</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.0s">
+        <div class="service-number">07</div>
+        <div class="service-icon-row">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div class="service-title">Instructional Design & Course Development</div>
+        </div>
+        <p class="service-desc">End-to-end instructional design using the ADDIE framework, from content analysis and storyboarding through to implementation and evaluation. Programmes are designed for measurable impact, whether for onboarding, compliance, or capability development.</p>
+        <div class="service-tags">
+          <span class="service-tag">ADDIE</span>
+          <span class="service-tag">Storyboarding</span>
+          <span class="service-tag">Evaluation</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <div class="service-number">08</div>
+        <div class="service-icon-row">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><polyline points="8 21 12 17 16 21"/></svg>
+          </div>
+          <div class="service-title">eLearning Development</div>
+        </div>
+        <p class="service-desc">Digital learning solutions built on platforms like Articulate Rise, designed for scalability and learner engagement. Includes UI and UX quality assurance to ensure content is accessible, visually polished, and ready for deployment on your LMS.</p>
+        <div class="service-tags">
+          <span class="service-tag">Articulate Rise</span>
+          <span class="service-tag">LMS</span>
+          <span class="service-tag">QA</span>
+          <span class="service-tag">Animation</span>
+          <span class="service-tag">Graphic Design</span>
+          <span class="service-tag">Voiceover</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <div class="service-number">09</div>
+        <div class="service-icon-row">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="12" r="1"/><circle cx="18" cy="10" r="1"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg>
+          </div>
+          <div class="service-title">Game-Based Learning</div>
+        </div>
+        <p class="service-desc">Engaging, game-inspired learning experiences that increase motivation and knowledge retention. Designed to make complex or dry content interactive and memorable, suitable for compliance training, onboarding, and skills reinforcement.</p>
+        <div class="service-tags">
+          <span class="service-tag">Gamification</span>
+          <span class="service-tag">Engagement</span>
+          <span class="service-tag">Retention</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:0.3s">
+        <div class="service-number">10</div>
+        <div class="service-icon-row">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="service-title">Learning Programme Management</div>
+        </div>
+        <p class="service-desc">End-to-end project management of learning programmes across design, development, and implementation phases. Supports multimodal rollouts including eLearning, facilitated sessions, and online portals, ensuring delivery on time and to standard.</p>
+        <div class="service-tags">
+          <span class="service-tag">Project Management</span>
+          <span class="service-tag">Multimodal</span>
+          <span class="service-tag">Rollout</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HOW I WORK ═══ -->
+  <section id="how">
+    <div class="how-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">My Process</div>
+        <h2 class="section-title">How I<br/><em>work with you</em></h2>
+        <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin-top:1rem;">
+          A structured, collaborative approach that moves from clarity to execution keeping your business context at the centre of everything.
+        </p>
+      </div>
+      <div class="how-steps reveal">
+        <div class="how-step">
+          <div class="step-marker"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 12L12 22L2 12Z" stroke="#3ec9c9" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <div class="step-content">
+            <div class="step-title">Discover & Diagnose</div>
+            <p class="step-text">We start with a deep-dive conversation to understand your business context, current challenges, and what success actually looks like on the ground not just on paper.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-marker"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 12L12 22L2 12Z" stroke="#3ec9c9" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <div class="step-content">
+            <div class="step-title">Design the Solution</div>
+            <p class="step-text">I design a practical, tailored approach whether that's an L&D strategy, an SOP framework, or a department structure built around what will actually work in your environment.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-marker"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 12L12 22L2 12Z" stroke="#3ec9c9" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <div class="step-content">
+            <div class="step-title">Build & Collaborate</div>
+            <p class="step-text">Working closely with your leadership and operations teams, I develop the solution with continuous input ensuring buy-in and relevance throughout the process.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-marker"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 12L12 22L2 12Z" stroke="#3ec9c9" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <div class="step-content">
+            <div class="step-title">Implement & Embed</div>
+            <p class="step-text">Delivery doesn't end at handover. I support embedding the solution into day-to-day operations so it creates lasting capability, not a one-off event.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-marker"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 12L12 22L2 12Z" stroke="#3ec9c9" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <div class="step-content">
+            <div class="step-title">Review & Sustain</div>
+            <p class="step-text">We check in on impact, adjust where needed, and ensure your team is equipped to carry the work forward independently and sustainably.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section id="contact">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="section-eyebrow">Let's Talk</div>
+        <h2 class="section-title">Ready to build<br/><em>real capability?</em></h2>
+        <p class="contact-intro">Whether you're looking for a strategic L&D partner, need operational systems built, or want to strengthen your people and leadership practices I'd love to hear about your business.</p>
+        <p style="margin-bottom: 3rem;">Get in touch and let's start the conversation.</p>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-item-info">
+              <span class="contact-item-label">Email</span>
+              <a href="mailto:barnardnadia01@gmail.com" class="contact-item-value">barnardnadia01@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6 6l1.27-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-item-info">
+              <span class="contact-item-label">Cell</span>
+              <a href="tel:0823388047" class="contact-item-value">082 338 8047</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div class="contact-item-info">
+              <span class="contact-item-label">LinkedIn</span>
+              <a href="https://linkedin.com/in/nadiabarnard-59555a29" target="_blank" class="contact-item-value">linkedin.com/in/nadiabarnard</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal">
+        <div id="formContent">
+          <div class="form-title">Send a message</div>
+          <div class="form-subtitle">I'll get back to you within one business day.</div>
+
+          <form id="contactForm" action="https://formspree.io/f/xeewrdag" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name *</label>
+                <input type="text" id="fname" name="first_name" required placeholder="Nadia" />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name *</label>
+                <input type="text" id="lname" name="last_name" required placeholder="Barnard" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required placeholder="you@company.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company / Organisation</label>
+              <input type="text" id="company" name="company" placeholder="Your business name" />
+            </div>
+
+            <div class="form-group">
+              <label for="service">Area of Interest</label>
+              <select id="service" name="service">
+                <option value="">Select a service...</option>
+                <option>Learning & Development Strategy</option>
+                <option>Operations, Standards & Implementation</option>
+                <option>Structuring Teams & Departments</option>
+                <option>Hospitality, Coffee & Multi-Site Operations</option>
+                <option>Skills Development & Compliance</option>
+                <option>HR Administration & People Operations</option>
+                <option>General Enquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Your Message *</label>
+              <textarea id="message" name="message" required placeholder="Tell me a bit about your business and what you're looking for help with..."></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">Send Message →</button>
+            <p class="form-note">🔒 Your information is private and will never be shared.</p>
+          </form>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✅</div>
+          <h3>Message received!</h3>
+          <p>Thank you for reaching out. I'll be in touch within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div>
+      <div class="footer-brand">NB <span>Consulting</span></div>
+      <div class="footer-tag">Unleashing Excellence</div>
+    </div>
+    <small>© 2025 NB Consulting. All rights reserved.</small>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="https://linkedin.com/in/nadiabarnard-59555a29" target="_blank">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    /* ── NAV scroll shadow ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    /* ── Mobile menu ── */
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+    document.getElementById('navLinks').querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    /* ── Scroll reveal ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ── Formspree AJAX submission ── */
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.form-submit');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          document.getElementById('formContent').style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+        } else {
+          btn.textContent = 'Something went wrong please try again';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Network error please try again';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
