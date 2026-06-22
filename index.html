@@ -32,9 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* ──────────────────────────────────────────────
-       NAV
-    ────────────────────────────────────────────── */
     nav {
       position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
@@ -91,9 +88,6 @@
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
     .hamburger span { width: 24px; height: 2px; background: var(--navy); transition: 0.3s; display: block; }
 
-    /* ──────────────────────────────────────────────
-       HERO
-    ────────────────────────────────────────────── */
     #hero {
       min-height: 100vh;
       display: grid;
@@ -104,7 +98,6 @@
       overflow: hidden;
     }
 
-    /* Geometric background shapes */
     #hero::before {
       content: '';
       position: absolute;
@@ -331,9 +324,6 @@
       font-weight: 500;
     }
 
-    /* ──────────────────────────────────────────────
-       SECTION SHARED
-    ────────────────────────────────────────────── */
     section { padding: 6rem 5%; }
 
     .section-eyebrow {
@@ -360,9 +350,6 @@
     }
     .section-title em { font-style: italic; color: var(--purple); }
 
-    /* ──────────────────────────────────────────────
-       ABOUT
-    ────────────────────────────────────────────── */
     #about {
       background: var(--navy);
       color: var(--white);
@@ -475,9 +462,6 @@
       line-height: 1.6;
     }
 
-    /* ──────────────────────────────────────────────
-       SERVICES
-    ────────────────────────────────────────────── */
     #services {
       background: var(--cream);
     }
@@ -569,9 +553,6 @@
       font-weight: 600;
     }
 
-    /* ──────────────────────────────────────────────
-       HOW I WORK
-    ────────────────────────────────────────────── */
     #how {
       background: var(--white);
       padding: 6rem 5%;
@@ -615,9 +596,6 @@
       line-height: 1.7;
     }
 
-    /* ──────────────────────────────────────────────
-       CONTACT
-    ────────────────────────────────────────────── */
     #contact {
       background: var(--peach);
       position: relative;
@@ -683,7 +661,6 @@
     }
     .contact-item-value:hover { color: var(--purple); }
 
-    /* Form */
     .contact-form-wrap {
       background: var(--white);
       border-radius: 4px;
@@ -760,7 +737,6 @@
       margin-top: 1rem;
     }
 
-    /* Success state */
     .form-success {
       display: none;
       text-align: center;
@@ -778,9 +754,6 @@
     }
     .form-success p { color: var(--muted); font-size: 0.9rem; }
 
-    /* ──────────────────────────────────────────────
-       FOOTER
-    ────────────────────────────────────────────── */
     footer {
       background: var(--navy);
       color: rgba(255,255,255,0.55);
@@ -815,9 +788,6 @@
     }
     .footer-links a:hover { color: var(--teal); }
 
-    /* ──────────────────────────────────────────────
-       SCROLL REVEAL
-    ────────────────────────────────────────────── */
     .reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -828,9 +798,6 @@
       transform: none;
     }
 
-    /* ──────────────────────────────────────────────
-       RESPONSIVE
-    ────────────────────────────────────────────── */
     @media (max-width: 1024px) {
       .services-grid { grid-template-columns: 1fr 1fr; }
       .how-inner { grid-template-columns: 1fr; gap: 3rem; }
@@ -881,7 +848,7 @@
 </head>
 <body>
 
-  <!-- ═══ NAV ═══ -->
+  <!-- NAV -->
   <nav id="navbar">
     <a href="#hero" class="nav-logo">NB <span>Consulting</span></a>
     <ul class="nav-links" id="navLinks">
@@ -895,7 +862,7 @@
     </div>
   </nav>
 
-  <!-- ═══ HERO ═══ -->
+  <!-- HERO -->
   <section id="hero">
     <div class="hero-content">
       <div class="hero-eyebrow">L&D · Leadership · Operations</div>
@@ -907,7 +874,7 @@
         Helping hospitality and multi-site businesses build leadership capability that lasts through practical learning, clear systems, and execution that sticks.
       </p>
       <div class="hero-pills">
-        <span class="pill">Hospitality & Retail</span>
+        <span class="pill">Hospitality &amp; Retail</span>
         <span class="pill">Multi-Site Operations</span>
         <span class="pill">Skills Development</span>
         <span class="pill">HR Operations</span>
@@ -929,7 +896,7 @@
         </div>
         <div class="card-stat-row">
           <div class="card-stat">
-            <div class="card-stat-num">6+</div>
+            <div class="card-stat-num">10</div>
             <div class="card-stat-label">Areas of Expertise</div>
           </div>
           <div class="card-stat">
@@ -942,15 +909,15 @@
           </div>
           <div class="card-stat">
             <div class="card-stat-num">WSP</div>
-            <div class="card-stat-label">& ATR Compliant</div>
+            <div class="card-stat-label">&amp; ATR Compliant</div>
           </div>
         </div>
-        <p class="card-industries">Leadership · Coffee & Hospitality<br/>Multi-Site · HR · Compliance</p>
+        <p class="card-industries">Leadership · Coffee &amp; Hospitality<br/>Multi-Site · HR · Compliance</p>
       </div>
     </div>
   </section>
 
-  <!-- ═══ ABOUT ═══ -->
+  <!-- ABOUT -->
   <section id="about">
     <div class="about-grid reveal">
       <div class="about-left">
@@ -1000,7 +967,7 @@
     </div>
   </section>
 
-  <!-- ═══ SERVICES ═══ -->
+  <!-- SERVICES -->
   <section id="services">
     <div class="services-header reveal">
       <div class="section-eyebrow">What I Offer</div>
@@ -1015,9 +982,9 @@
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           </div>
-          <div class="service-title">Learning & Development Strategy</div>
+          <div class="service-title">Learning &amp; Development Strategy</div>
         </div>
-        <p class="service-desc">End-to-end L&D strategy, skills gap analysis, onboarding journeys, and train-the-trainer programmes aligned to business and operational goals.</p>
+        <p class="service-desc">End-to-end L&amp;D strategy, skills gap analysis, onboarding journeys, and train-the-trainer programmes aligned to business and operational goals.</p>
         <div class="service-tags">
           <span class="service-tag">Skills Gap Analysis</span>
           <span class="service-tag">Onboarding</span>
@@ -1031,7 +998,7 @@
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
           </div>
-          <div class="service-title">Operations, Standards & Implementation</div>
+          <div class="service-title">Operations, Standards &amp; Implementation</div>
         </div>
         <p class="service-desc">Practical SOPs, operational playbooks, and systems that embed standards and turn strategy into consistent, measurable execution.</p>
         <div class="service-tags">
@@ -1047,7 +1014,7 @@
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           </div>
-          <div class="service-title">Structuring Teams & Departments</div>
+          <div class="service-title">Structuring Teams &amp; Departments</div>
         </div>
         <p class="service-desc">Department design, role clarity, governance, and change support to build sustainable operating models that scale with your business.</p>
         <div class="service-tags">
@@ -1063,7 +1030,7 @@
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
-          <div class="service-title">Hospitality, Coffee & Multi-Site Operations</div>
+          <div class="service-title">Hospitality, Coffee &amp; Multi-Site Operations</div>
         </div>
         <p class="service-desc">Deep hospitality and coffee expertise, supporting new store openings, multi-site readiness, and performance improvement.</p>
         <div class="service-tags">
@@ -1079,11 +1046,11 @@
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
           </div>
-          <div class="service-title">Skills Development & Compliance</div>
+          <div class="service-title">Skills Development &amp; Compliance</div>
         </div>
         <p class="service-desc">WSPs, ATRs, skills development facilitation, policy development, and compliance-aligned implementation for SETA and SAQA requirements.</p>
         <div class="service-tags">
-          <span class="service-tag">WSP & ATR</span>
+          <span class="service-tag">WSP &amp; ATR</span>
           <span class="service-tag">SETA</span>
           <span class="service-tag">Policy</span>
         </div>
@@ -1095,12 +1062,12 @@
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </div>
-          <div class="service-title">HR Administration & People Operations</div>
+          <div class="service-title">HR Administration &amp; People Operations</div>
         </div>
         <p class="service-desc">End-to-end HR administration including hiring, onboarding, employee relations, IR support, performance management, and day-to-day HR operations.</p>
         <div class="service-tags">
           <span class="service-tag">HR Ops</span>
-          <span class="service-tag">ER & IR</span>
+          <span class="service-tag">ER &amp; IR</span>
           <span class="service-tag">Performance</span>
         </div>
       </div>
@@ -1111,7 +1078,7 @@
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           </div>
-          <div class="service-title">Instructional Design & Course Development</div>
+          <div class="service-title">Instructional Design &amp; Course Development</div>
         </div>
         <p class="service-desc">End-to-end instructional design using the ADDIE framework, from content analysis and storyboarding through to implementation and evaluation. Programmes are designed for measurable impact, whether for onboarding, compliance, or capability development.</p>
         <div class="service-tags">
@@ -1174,7 +1141,7 @@
     </div>
   </section>
 
-  <!-- ═══ HOW I WORK ═══ -->
+  <!-- HOW I WORK -->
   <section id="how">
     <div class="how-inner">
       <div class="reveal">
@@ -1188,7 +1155,7 @@
         <div class="how-step">
           <div class="step-marker"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 12L12 22L2 12Z" stroke="#3ec9c9" stroke-width="2" stroke-linejoin="round"/></svg></div>
           <div class="step-content">
-            <div class="step-title">Discover & Diagnose</div>
+            <div class="step-title">Discover &amp; Diagnose</div>
             <p class="step-text">We start with a deep-dive conversation to understand your business context, current challenges, and what success actually looks like on the ground not just on paper.</p>
           </div>
         </div>
@@ -1196,27 +1163,27 @@
           <div class="step-marker"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 12L12 22L2 12Z" stroke="#3ec9c9" stroke-width="2" stroke-linejoin="round"/></svg></div>
           <div class="step-content">
             <div class="step-title">Design the Solution</div>
-            <p class="step-text">I design a practical, tailored approach whether that's an L&D strategy, an SOP framework, or a department structure built around what will actually work in your environment.</p>
+            <p class="step-text">I design a practical, tailored approach whether that's an L&amp;D strategy, an SOP framework, or a department structure built around what will actually work in your environment.</p>
           </div>
         </div>
         <div class="how-step">
           <div class="step-marker"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 12L12 22L2 12Z" stroke="#3ec9c9" stroke-width="2" stroke-linejoin="round"/></svg></div>
           <div class="step-content">
-            <div class="step-title">Build & Collaborate</div>
+            <div class="step-title">Build &amp; Collaborate</div>
             <p class="step-text">Working closely with your leadership and operations teams, I develop the solution with continuous input ensuring buy-in and relevance throughout the process.</p>
           </div>
         </div>
         <div class="how-step">
           <div class="step-marker"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 12L12 22L2 12Z" stroke="#3ec9c9" stroke-width="2" stroke-linejoin="round"/></svg></div>
           <div class="step-content">
-            <div class="step-title">Implement & Embed</div>
+            <div class="step-title">Implement &amp; Embed</div>
             <p class="step-text">Delivery doesn't end at handover. I support embedding the solution into day-to-day operations so it creates lasting capability, not a one-off event.</p>
           </div>
         </div>
         <div class="how-step">
           <div class="step-marker"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L22 12L12 22L2 12Z" stroke="#3ec9c9" stroke-width="2" stroke-linejoin="round"/></svg></div>
           <div class="step-content">
-            <div class="step-title">Review & Sustain</div>
+            <div class="step-title">Review &amp; Sustain</div>
             <p class="step-text">We check in on impact, adjust where needed, and ensure your team is equipped to carry the work forward independently and sustainably.</p>
           </div>
         </div>
@@ -1224,13 +1191,13 @@
     </div>
   </section>
 
-  <!-- ═══ CONTACT ═══ -->
+  <!-- CONTACT -->
   <section id="contact">
     <div class="contact-grid">
       <div class="reveal">
         <div class="section-eyebrow">Let's Talk</div>
         <h2 class="section-title">Ready to build<br/><em>real capability?</em></h2>
-        <p class="contact-intro">Whether you're looking for a strategic L&D partner, need operational systems built, or want to strengthen your people and leadership practices I'd love to hear about your business.</p>
+        <p class="contact-intro">Whether you're looking for a strategic L&amp;D partner, need operational systems built, or want to strengthen your people and leadership practices I'd love to hear about your business.</p>
         <p style="margin-bottom: 3rem;">Get in touch and let's start the conversation.</p>
 
         <div class="contact-details">
@@ -1240,7 +1207,7 @@
             </div>
             <div class="contact-item-info">
               <span class="contact-item-label">Email</span>
-              <a href="mailto:barnardnadia01@gmail.com" class="contact-item-value">barnardnadia01@gmail.com</a>
+              <a href="mailto:training@nbconsulting.co.za" class="contact-item-value">training@nbconsulting.co.za</a>
             </div>
           </div>
           <div class="contact-item">
@@ -1295,12 +1262,12 @@
               <label for="service">Area of Interest</label>
               <select id="service" name="service">
                 <option value="">Select a service...</option>
-                <option>Learning & Development Strategy</option>
-                <option>Operations, Standards & Implementation</option>
-                <option>Structuring Teams & Departments</option>
-                <option>Hospitality, Coffee & Multi-Site Operations</option>
-                <option>Skills Development & Compliance</option>
-                <option>HR Administration & People Operations</option>
+                <option>Learning &amp; Development Strategy</option>
+                <option>Operations, Standards &amp; Implementation</option>
+                <option>Structuring Teams &amp; Departments</option>
+                <option>Hospitality, Coffee &amp; Multi-Site Operations</option>
+                <option>Skills Development &amp; Compliance</option>
+                <option>HR Administration &amp; People Operations</option>
                 <option>General Enquiry</option>
               </select>
             </div>
@@ -1310,13 +1277,13 @@
               <textarea id="message" name="message" required placeholder="Tell me a bit about your business and what you're looking for help with..."></textarea>
             </div>
 
-            <button type="submit" class="form-submit">Send Message →</button>
-            <p class="form-note">🔒 Your information is private and will never be shared.</p>
+            <button type="submit" class="form-submit">Send Message &#8594;</button>
+            <p class="form-note">&#128274; Your information is private and will never be shared.</p>
           </form>
         </div>
 
         <div class="form-success" id="formSuccess">
-          <div class="success-icon">✅</div>
+          <div class="success-icon">&#9989;</div>
           <h3>Message received!</h3>
           <p>Thank you for reaching out. I'll be in touch within one business day.</p>
         </div>
@@ -1324,13 +1291,13 @@
     </div>
   </section>
 
-  <!-- ═══ FOOTER ═══ -->
+  <!-- FOOTER -->
   <footer>
     <div>
       <div class="footer-brand">NB <span>Consulting</span></div>
       <div class="footer-tag">Unleashing Excellence</div>
     </div>
-    <small>© 2025 NB Consulting. All rights reserved.</small>
+    <small>&copy; 2025 NB Consulting. All rights reserved.</small>
     <div class="footer-links">
       <a href="#about">About</a>
       <a href="#services">Services</a>
@@ -1340,13 +1307,11 @@
   </footer>
 
   <script>
-    /* ── NAV scroll shadow ── */
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 30);
     });
 
-    /* ── Mobile menu ── */
     function toggleMenu() {
       document.getElementById('navLinks').classList.toggle('open');
     }
@@ -1356,7 +1321,6 @@
       });
     });
 
-    /* ── Scroll reveal ── */
     const revealEls = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => {
@@ -1368,12 +1332,11 @@
     }, { threshold: 0.1 });
     revealEls.forEach(el => observer.observe(el));
 
-    /* ── Formspree AJAX submission ── */
     const form = document.getElementById('contactForm');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('.form-submit');
-      btn.textContent = 'Sending…';
+      btn.textContent = 'Sending\u2026';
       btn.disabled = true;
 
       try {
